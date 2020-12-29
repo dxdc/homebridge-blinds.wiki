@@ -1,4 +1,4 @@
-The [homebridge-blinds](https://github.com/dxdc/homebridge-blinds) plugin can execute via homebridge scripts as they are executed in the default UNIX homebridge command line.
+The [homebridge-blinds](https://github.com/dxdc/homebridge-blinds) plugin can execute via homebridge scripts. They are executed on the homebridge local Unix shell command-line interpreter.
 
 Any of the url config parameters (`up_url`, `down_url`, `stop_url`, etc.) can be used to trigger command-line scripts instead. To use this feature, simply add the `file://` prefix to the command. The command should be specified in full without URL encoding. This could be used to trigger external blinds commands via serial connection or MQTT.
 
