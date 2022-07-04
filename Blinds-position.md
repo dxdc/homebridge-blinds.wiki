@@ -40,9 +40,9 @@ When `%%POS%%` is used, note that `stop_url` will not be sent. (Because the blin
 
 **NOTE**: In scenarios where `%%POS%%` is part of a body object and required to be sent as an integer instead of a string, `{ pos: "%%POSINT%%" }` can be used. In this case, it will be replaced with the target position as an integer value, e.g., `{ pos: 5 }`.
 
-If transforming `%%POS%%` or `%%POSINT%%` values before sending is desired (e.g., the endpoint uses a different numerical scheme), `map_send_jsonata` can be defined. This allows a [JSONata](https://jsonata.org/) expression to be used to pre-parse the value instead of the default HomeKit 0-100 values.
+If transforming `%%POS%%` or `%%POSINT%%` values before sending is desired (e.g., the endpoint uses a different numerical scheme), `send_pos_jsonata` can be defined. This allows a [JSONata](https://jsonata.org/) expression to be used to pre-parse the value instead of the default HomeKit 0-100 values.
 
-So, `map_send_jsonata` could be set to a custom expression like `$round( ( 100 - $number($) ) * 255 / 100 )` where `$` represents the target position value.
+So, `send_pos_jsonata` could be set to a custom expression like `$round( ( 100 - $number($) ) * 255 / 100 )` where `$` represents the target position value.
 The [JSONata Exerciser](https://try.jsonata.org/) can be a helpful tool for developing custom expressions.
 
 ## Triggering target position (via webhook)
