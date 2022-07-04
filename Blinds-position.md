@@ -1,4 +1,6 @@
-The plugin emulates the blinds position using a timer, but it can be optionally used with `pos_url` for real time feedback.
+By default, the plugin emulates the blinds position using a timer.
+
+The plugin emulates the blinds position using a timer, but it can be optionally used to poll the current position (with `pos_url`), include the target position in the request (with `%%POS%%`), and trigger a change in blind position via webhook.
 
 ## Poll current position
 
