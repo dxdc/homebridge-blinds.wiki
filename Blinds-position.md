@@ -1,6 +1,6 @@
 The plugin emulates the blinds position using a timer, but it can be optionally used with `pos_url` for real time feedback.
 
-#### Poll current position
+## Poll current position
 
 `pos_url` must report the current state of the blinds as an integer (0-100) in either plain text or JSON format, e.g. `{"current_position": 40}`. If JSON is used, JSON keys are filtered to look for a **single** numeric response, but the JSON handling is not very robust and will cause unexpected results if multiple numeric keys are present.
 
@@ -32,7 +32,7 @@ Ensure that the motion time is configured properly, even when `pos_url` is set, 
 
 `pos_poll_ms` is specified in ms, and defaults to 15000 ms (15 s). It can be used to set the polling frequency, particularly useful in cases where the blinds can also be controlled externally.
 
-#### Include target position in request
+## Include target position in request
 
 For `up_url` and `down_url`, the variable `%%POS%%` can be included in the URL, which will be replaced with the desired target before the URL is requested. For example, use of `http://1.2.3.4/window/up?pos=%%POS%%` would be modified to `http://1.2.3.4/window/up?pos=100` if the position 100 was requested. This is useful for cases where blinds offer the ability to directly specify the value.
 
@@ -45,7 +45,7 @@ If transforming `%%POS%%` or `%%POSINT%%` values before sending is desired (e.g.
 So, `map_send_jsonata` could be set to a custom expression like `$round( ( 100 - $number($) ) * 255 / 100 )` where `$` represents the target position value.
 The [JSONata Exerciser](https://try.jsonata.org/) can be a helpful tool for developing custom expressions.
 
-#### Triggering target position (via webhook)
+## Triggering target position (via webhook)
 
 If the following parameters are defined, the position can be updated using a webhook. At a minimum, `webhook_port` must be defined. `webhook_http_auth_user` / `webhook_http_auth_pass` are used for basic authentication. If `webhook_https` is true, then an SSL connection is used instead. If `webhook_https_keyfile` / `webhook_https_keyfile` are not defined, a self-signed certificate will be used instead.
 
