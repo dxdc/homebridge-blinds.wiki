@@ -16,7 +16,9 @@
 
 Therefore, to calibrate your blinds, you will need to set `response_lag`. This can be a second or more in some cases. The simplest way to do this is to determine the time from initiating an open/close event via HomeKit to the time you can see/hear movement, and subtract the `HTTP request delay` (from the logs). This is only relevant when `trigger_stop_at_boundaries` is required, or, a value of 1-99 is used for the blinds (not just fully open or closed).
 
-##### Example scenario (`motion_time` = 10000, `response_lag` = 750):
+##### Example scenario
+
+> `motion_time` = 10000, `response_lag` = 750
 
 -   0.00 `Open` command sent
 -   0.25 `HTTP request` successful (`Move request sent (250 ms)`)
