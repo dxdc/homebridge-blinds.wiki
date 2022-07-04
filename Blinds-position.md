@@ -6,7 +6,7 @@ The plugin emulates the blinds position using a timer, but it can be optionally 
 
 `pos_url` defaults to a simple GET request, ignoring headers or other methods specified in `http_options`. If more robust handling is required, `pos_url` can be defined as a complete `request`/`requestretry` object as specified in `Advanced URL` above.
 
-If more robust handling of `pos_url` responses in JSON format is needed, `position_jsonata` can be defined. This allows a [JSONata](https://jsonata.org/) expression to be set to parse the result. For example, considering the following JSON response:
+If more robust handling of `pos_url` responses in JSON format is needed, `pos_jsonata` can be defined. This allows a [JSONata](https://jsonata.org/) expression to be set to parse the result. For example, considering the following JSON response:
 
 ```json
 {
@@ -14,16 +14,16 @@ If more robust handling of `pos_url` responses in JSON format is needed, `positi
 }
 ```
 
-So, `position_jsonata` could be set to `example.value` (as below) to produce the value of `4`.
+So, `pos_jsonata` could be set to `example.value` (as below) to produce the value of `4`.
 
 ```json
-    "position_jsonata": "example.value",
+    "pos_jsonata": "example.value",
 ```
 
 Also, note that if the returned value is not in JSON format, `$` can be used in some instances. For example, the expression below could be used to replace `"` in the case of a simple string response like `"25"`.
 
 ```json
-    "position_jsonata": "$replace($, '\"', '')",
+    "pos_jsonata": "$replace($, '\"', '')",
 ```
 
 The [JSONata Exerciser](https://try.jsonata.org/) can be a helpful tool for developing custom expressions.
