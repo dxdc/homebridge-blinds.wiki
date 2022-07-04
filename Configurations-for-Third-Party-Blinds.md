@@ -1,5 +1,3 @@
-## Specific configurations by manufacturer:
-
 ### Bond and Bond Bridge Pro
 
 -   [Product Link](https://bondhome.io/)
