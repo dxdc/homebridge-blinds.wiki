@@ -32,20 +32,25 @@ sudo npm install -g homebridge-blinds
 
 Add the accessory in `config.json` in your home directory inside `.homebridge`.
 
-#### Standard, basic configuration
+#### Basic configuration
 
 ```json
 {
     "accessory": "BlindsHTTP",
     "name": "Window",
-    "up_url": "http://1.2.3.4/window/up",
-    "down_url": "http://1.2.3.4/window/down",
-    "stop_url": "http://1.2.3.4/window/stop",
-    "http_options": {
+    "up_url": {
+        "url": "http://1.2.3.4/window/up",
         "method": "GET"
     },
-    "success_codes": [200],
-    "motion_time": 10000,
-    "response_lag": 0
+    "down_url": {
+        "url": "http://1.2.3.4/window/down",
+        "method": "GET"
+    },
+    "stop_url": {
+        "url": "http://1.2.3.4/window/stop",
+        "method": "GET"
+    },
+    "http_success_codes": [200, 204],
+    "motion_time": 10000
 }
 ```
