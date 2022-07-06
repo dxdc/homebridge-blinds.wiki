@@ -1,4 +1,4 @@
-### Bond and Bond Bridge Pro
+## Bond and Bond Bridge Pro
 
 -   [Product Link](https://bondhome.io/)
 -   [Homebridge-Bond](https://github.com/aarons22/homebridge-bond)
@@ -142,7 +142,7 @@ while read -r line; do
 done <<< "${BOND_DEVICES}"
 ```
 
-### Tasmota
+## Tasmota
 
 -   [Product Link](https://github.com/arendst/Tasmota)
 
@@ -171,7 +171,7 @@ Sample `config.json`, noting that you need to replace `1.2.3.4` with your Tasmot
 }
 ```
 
-### Louvolite One Touch (Neo Smart Blinds)
+## Louvolite One Touch (Neo Smart Blinds)
 
 -   [Product Link](https://www.louvolite.com/louvolite-home-hub/)
 -   [Neo Smart Blinds](http://neosmartblinds.com)
