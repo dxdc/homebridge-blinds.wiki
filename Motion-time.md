@@ -33,7 +33,7 @@ Therefore, to calibrate your blinds, you will need to set `response_lag`. This c
 **`motion_time_graph` has a higher priority over `motion_time`**. This means, that if these are both explicitly provided in the configuration file, the value set in `motion_time` will be ignored. A linear rate of change will be assumed between positions and pos = 0 and pos = 100 are required at a minimum. Per HomeKit, a position of 0 = closed, 100 = open.
 
 ```js
-    "motion_graph": {
+    "motion_time_graph": {
         "up": [
             { "pos": 0, "seconds": 0 },
             { "pos": 1, "seconds": 9.25 },
