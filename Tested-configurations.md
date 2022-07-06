@@ -12,36 +12,36 @@ These values can be obtained from the Bond app, under `Device settings` for any 
 
 ```json
 {
-	"accessory": "BlindsHTTP",
-	"name": "Dining Room Shades",
-	"up_url": {
-		"url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Open",
-		"body": "{}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"down_url": {
-		"url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Close",
-		"body": "{}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"stop_url": {
-		"url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Hold",
-		"body": "{}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"http_success_codes": [200, 204],
-	"motion_time": 11000,
-	"response_lag_ms": 1000,
-	"trigger_stop_at_boundaries": false
+  "accessory": "BlindsHTTP",
+  "name": "Dining Room Shades",
+  "up_url": {
+    "url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Open",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "down_url": {
+    "url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Close",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "stop_url": {
+    "url": "http://1.2.3.4/v2/devices/<deviceId>/actions/Hold",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "http_success_codes": [200, 204],
+  "motion_time": 11000,
+  "response_lag_ms": 1000,
+  "trigger_stop_at_boundaries": false
 }
 ```
 
@@ -50,14 +50,14 @@ If you prefer instead, you can trigger Groups instead of individual devices. The
 E.g.,
 
 ```json
-	"up_url": {
-		"url": "http://1.2.3.4/v2/groups/<groupId>/actions/Open",
-		"body": "{}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
+  "up_url": {
+    "url": "http://1.2.3.4/v2/groups/<groupId>/actions/Open",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
 ```
 
 This applies for the `Pro` configuration as well.
@@ -68,46 +68,45 @@ Bond Bridge Pro supports the `SetPosition` command, which allows for finer-tuned
 
 ```json
 {
-	"accessory": "BlindsHTTP",
-	"name": "Dining Room Shades",
-	"up_url": {
-		"url": "http://1.2.3.4/v2/devices/36ecfde3/actions/SetPosition",
-		"body": "{\"argument\": %%POS%%}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"down_url": {
-		"url": "http://1.2.3.4/v2/devices/36ecfde3/actions/SetPosition",
-		"body": "{\"argument\": %%POS%%}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"pos_url": {
-		"url": "http://1.2.3.4/v2/devices/36ecfde3/state",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "GET"
-	},
-	"pos_poll_ms": 15000,
-	"pos_jsonata": "$round( 100 - $number(position) )",
-	"send_pos_jsonata": "$round( 100 - $number($) )",
-	"stop_url": {
-		"url": "http://1.2.3.4/v2/devices/36ecfde3/actions/Hold",
-		"body": "{}",
-		"headers": {
-			"BOND-Token": "<BondToken>"
-		},
-		"method": "PUT"
-	},
-	"motion_time": 24000,
-	"response_lag_ms": 1000,
-	"http_success_codes": [200, 204],
-	"verbose": true
+  "accessory": "BlindsHTTP",
+  "name": "Dining Room Shades",
+  "up_url": {
+    "url": "http://1.2.3.4/v2/devices/36ecfde3/actions/SetPosition",
+    "body": "{\"argument\": %%POS%%}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "down_url": {
+    "url": "http://1.2.3.4/v2/devices/36ecfde3/actions/SetPosition",
+    "body": "{\"argument\": %%POS%%}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "pos_url": {
+    "url": "http://1.2.3.4/v2/devices/36ecfde3/state",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "GET"
+  },
+  "pos_poll_ms": 15000,
+  "pos_jsonata": "$round( 100 - $number(position) )",
+  "send_pos_jsonata": "$round( 100 - $number($) )",
+  "stop_url": {
+    "url": "http://1.2.3.4/v2/devices/36ecfde3/actions/Hold",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+  "motion_time": 24000,
+  "response_lag_ms": 1000,
+  "http_success_codes": [200, 204]
 }
 ```
 
@@ -147,24 +146,24 @@ Sample `config.json`, noting that you need to replace `1.2.3.4` with your Tasmot
 
 ```json
 {
-	"accessory": "BlindsHTTP",
-	"name": "Window",
-	"up_url": {
-		"url": "http://1.2.3.4/cm?cmnd=ShutterPosition%20%%POS%%",
-		"method": "GET"
-	},
-	"down_url": {
-		"url": "http://1.2.3.4/cm?cmnd=ShutterPosition%20%%POS%%",
-		"method": "GET"
-	},
-	"stop_url": {
-		"url": "http://1.2.3.4/cm?cmnd=Power3%20ON",
-		"method": "GET"
-	},
-	"http_success_codes": [200],
-	"show_stop_button": true,
-	"motion_time": 20000,
-	"trigger_stop_at_boundaries": false
+  "accessory": "BlindsHTTP",
+  "name": "Window",
+  "up_url": {
+    "url": "http://1.2.3.4/cm?cmnd=ShutterPosition%20%%POS%%",
+    "method": "GET"
+  },
+  "down_url": {
+    "url": "http://1.2.3.4/cm?cmnd=ShutterPosition%20%%POS%%",
+    "method": "GET"
+  },
+  "stop_url": {
+    "url": "http://1.2.3.4/cm?cmnd=Power3%20ON",
+    "method": "GET"
+  },
+  "http_success_codes": [200],
+  "show_stop_button": true,
+  "motion_time": 20000,
+  "trigger_stop_at_boundaries": false
 }
 ```
 
@@ -181,19 +180,19 @@ Louvolite's smart home system seems to be build on top of Neo Smart Blinds platf
 
 ```json
 {
-	"accessory": "BlindsHTTP",
-	"name": "Louvolite Blind",
-	"up_url": {
-		"url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-up",
-		"method": "GET"
-	},
-	"down_url": {
-		"url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-dn",
-		"method": "GET"
-	},
-	"stop_url": {
-		"url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-sp",
-		"method": "GET"
-	}
+  "accessory": "BlindsHTTP",
+  "name": "Louvolite Blind",
+  "up_url": {
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-up",
+    "method": "GET"
+  },
+  "down_url": {
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-dn",
+    "method": "GET"
+  },
+  "stop_url": {
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-sp",
+    "method": "GET"
+  }
 }
 ```
