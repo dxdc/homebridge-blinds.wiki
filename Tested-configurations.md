@@ -166,8 +166,7 @@ Sample `config.json`, noting that you need to replace `1.2.3.4` with your Tasmot
   },
   "http_success_codes": [200],
   "show_stop_button": true,
-  "motion_time": 20000,
-  "trigger_stop_at_boundaries": false
+  "motion_time": 20000
 }
 ```
 
