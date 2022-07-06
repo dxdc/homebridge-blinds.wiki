@@ -45,23 +45,6 @@ These values can be obtained from the Bond app, under `Device settings` for any 
 }
 ```
 
-If you prefer instead, you can trigger Groups instead of individual devices. The groups need to be configured within the Bond app itself. To use a group, just replace the `devices/<deviceId>` in all of the URLs with `groups/<groupId>`.
-
-E.g.,
-
-```json
-  "up_url": {
-    "url": "http://1.2.3.4/v2/groups/<groupId>/actions/Open",
-    "body": "{}",
-    "headers": {
-      "BOND-Token": "<BondToken>"
-    },
-    "method": "PUT"
-  },
-```
-
-This applies for the `Pro` configuration as well.
-
 #### Bond Bridge Pro Configuration
 
 Bond Bridge Pro supports the `SetPosition` command, which allows for finer-tuned control. Note that Bond's convention for 0-100% is exactly opposite of HomeKit's convention, so JSONata was used to remap the values.
@@ -109,6 +92,27 @@ Bond Bridge Pro supports the `SetPosition` command, which allows for finer-tuned
   "http_success_codes": [200, 204]
 }
 ```
+
+#### Bond Bridge Groups
+
+If you prefer instead, you can trigger Groups instead of individual devices. The groups need to be configured within the Bond app itself. To use a group, just replace the `devices/<deviceId>` in all of the URLs with `groups/<groupId>`.
+
+E.g.,
+
+```json
+  "up_url": {
+    "url": "http://1.2.3.4/v2/groups/<groupId>/actions/Open",
+    "body": "{}",
+    "headers": {
+      "BOND-Token": "<BondToken>"
+    },
+    "method": "PUT"
+  },
+```
+
+This applies for the `Pro` configuration as well.
+
+#### Troubleshooting
 
 If you are having difficulty finding the settings, you can test your Bond device from the command line directly first (substituting your IP address, BOND-Token, and deviceId, e.g.:
 
