@@ -2,7 +2,7 @@
 
 1. HTTP UP/DOWN request sent; wait for successful reply (i.e., `http_success_codes`) = `HTTP request delay (measured)`
 2. Wait for device to send the signal to blinds, and movement begins = `response_lag_ms`
-3. Total motion time = `current_position` - `target_position`) / 100 \* `motion_time`
+3. Total motion time = (`current_position` - `target_position`) / 100 \* `motion_time`
 4. Send stop request (if needed) = `Total motion time` - `HTTP request delay` - `response_lag_ms`
 5. Wait for blinds to reach the target position = `Total motion time`
 
