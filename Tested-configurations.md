@@ -8,7 +8,7 @@ Sample `config.json`, noting that you need to replace `1.2.3.4` with your Bond I
 
 These values can be obtained from the Bond app, under `Device settings` for any individual shades.
 
-#### Bond Configuration
+#### Bond
 
 ```json
 {
@@ -45,7 +45,7 @@ These values can be obtained from the Bond app, under `Device settings` for any 
 }
 ```
 
-#### Bond Bridge Pro Configuration
+#### Bond Bridge Pro
 
 Bond Bridge Pro supports the `SetPosition` command, which allows for finer-tuned control. Note that Bond's convention for 0-100% is exactly opposite of HomeKit's convention, so JSONata was used to remap the values.
 
