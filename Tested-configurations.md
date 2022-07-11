@@ -178,24 +178,79 @@ Sample `config.json`, noting that you need to replace `1.2.3.4` with your Tasmot
 Louvolite's smart home system seems to be build on top of Neo Smart Blinds platform, so this configuration is likely to work with other manufacturers utilising Neo. You will need the following values for the config:
 
 -   `<controller_ip>` is the IP address of Louvolite's One Touch (or other Neo-based hub), e.g. 1.2.3.4;
--   `<controller_id>` is the controller identifier, which you can find in the Neo app on the controller page, this is a long alphanumeric identifier;
--   `<blind_code>` you can also find in the Neo app at the bottom of the blind page — it looks something like 123.456-01.
+-   `<controller_id>` is the controller identifier, composed of 20+ characters, which you can find in the Neo app on the controller page, this is a long alphanumeric identifier;
+-   `<command>` Expression containing group_id, channel_id and action syntax. Syntax: `ID1.ID2-CHANNEL-ACTION!MOTORCODE` (16 characters). You can also find in the Neo app at the bottom of the blind page — it looks something like 123.456-01.
+
+> Earlier versions of the API may not require the `!MOTORCODE`.
+
+### `<command>` Notes:
+
+> Note: the `!` may need to be URL-encoded as `%21`, e.g. `!k2` becomes `%21k2`
+
+> e.g., http://10.0.10.185:8838/neo/v1/transmit?command=041.240-03-up%21k2&id=xxxxxxxxxxxxxxxxxxxxxx
+
+> - `ID1` : controller byte 1, from integer “000” to “255”
+> - `.` : address separator
+> - `ID2` : controller byte 2, from integer “000” to “255”
+> - `-` : channel separator
+> - `CHANNEL` : channel, individual channel from integer “01” to “14”, use channel “15” for a group
+> - `-` : command separator
+> - `ACTION` : action, as follows
+> > - "up” : blinds move UP
+> > - “dn” : blinds move DOWN
+> > - “sp” : blinds STOP moving
+> > - “gp” : go to favourite position
+> > - “mu” : micro-step up
+> > - “md” : micro-step down
+> > - “XX” : go to a specific position from 01 to 99. ONLY available for use with motors which motor code is “no”.
+
+> > Options only available when using motor code = “tb”, TopDown-BottomUp blinds:
+> > - "op” : open shades, move both rails UP
+> > - "cl” : close shades, move top rail UP and lower rail down
+> > - "u3” : move both rails UP
+> > - "u2” : move lower rail UP
+> > - "u3” : move both rails UP
+> > - “d2” : blinds lower rail DOWN
+> > - “d3” : blinds both rails DOWN
+> > - “o2” : micro-step lower rail UP
+> > - “c2” : micro-step lower rail DOWN
+
+> - `!` : exclamation symbol, command separator preceding the motor code
+> - `MOTORCODE`: code designation to indicate the motor protocol to be transmitted
+> > - “bf” : standard Bofu motor
+> > - “vb” : vertical Bofu motor
+> > - “tb” : top-down/bottom-up Bofu motor
+> > - “no” : NEO motor
+> > - “rx” : Raex motor
+> > - “nc” : Nice motor
+> > - “k1” : standard A-OK motor
+> > - “k2” : version 2 A-OK motor (louvolite exclusive)
+> > - “dy” : standard unidirectional Dooya motor
+> > - “by” : special code compatible with both Bofu and Dooya standard motors
+> > - “wt” : standard Wistar and Alpha motor
 
 ```json
 {
   "accessory": "BlindsHTTP",
   "name": "Louvolite Blind",
   "up_url": {
-    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-up",
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?command=<blind_code>-up&id=<controller_id>",
     "method": "GET"
   },
   "down_url": {
-    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-dn",
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?command=<blind_code>-dn&id=<controller_id>",
     "method": "GET"
   },
   "stop_url": {
-    "url": "http://<controller_ip>:8838/neo/v1/transmit?id=<controller_id>&command=<blind_code>-sp",
+    "url": "http://<controller_ip>:8838/neo/v1/transmit?command=<blind_code>-sp&id=<controller_id>",
     "method": "GET"
   }
 }
 ```
+
+Troubleshooting:
+
+- In some instances, the ordering of the `id` and `command` GET parameters appear to be critical, otherwise it crashes the Neo box.
+- HTTP 400 = Command not found or not valid
+- HTTP 401 = Device_ID was not found or not valid
+- HTTP 404 = “/neo/v1/transmit” not found or not valid
