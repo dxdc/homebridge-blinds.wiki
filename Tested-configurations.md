@@ -183,7 +183,7 @@ Louvolite's smart home system seems to be build on top of Neo Smart Blinds platf
 
 > Earlier versions of the API may not require the `!MOTORCODE`.
 
-### `<command>` Details:
+### `<command>` Details
 
 > Note: the `!` may need to be URL-encoded as `%21`, e.g. `!k2` becomes `%21k2`
 
@@ -248,7 +248,7 @@ Louvolite's smart home system seems to be build on top of Neo Smart Blinds platf
 }
 ```
 
-Troubleshooting:
+### Troubleshooting
 
 - In some instances, the ordering of the `id` and `command` GET parameters appear to be critical, otherwise it crashes the Neo box.
 - HTTP 400 = Command not found or not valid
