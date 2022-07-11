@@ -183,7 +183,7 @@ Louvolite's smart home system seems to be build on top of Neo Smart Blinds platf
 
 > Earlier versions of the API may not require the `!MOTORCODE`.
 
-### `<command>` Notes:
+### `<command>` Details:
 
 > Note: the `!` may need to be URL-encoded as `%21`, e.g. `!k2` becomes `%21k2`
 
