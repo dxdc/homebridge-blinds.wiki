@@ -185,9 +185,11 @@ Louvolite's smart home system seems to be build on top of Neo Smart Blinds platf
 
 ### `<command>` Details
 
-> Note: the `!` may need to be URL-encoded as `%21`, e.g. `!k2` becomes `%21k2`
+> Note: All of the functionality should be tested/confirmed from the command line as follows, e.g.:
 
-> e.g., http://10.0.10.185:8838/neo/v1/transmit?command=041.240-03-up%21k2&id=xxxxxxxxxxxxxxxxxxxxxx
+```sh
+curl -v 'http://10.0.10.185:8838/neo/v1/transmit?command=041.240-03-up!k2&id=xxxxxxxxxxxxxxxxxxxxxx'
+```
 
 > - `ID1` : controller byte 1, from integer “000” to “255”
 > - `.` : address separator
