@@ -286,7 +286,7 @@ Replace `<IP_ADDRESS>` and `<SHADE_ID>` in the following configuration with the 
     "method": "GET"
   },
   "pos_url": "http://<IP_ADDRESS>/shades",
-  "pos_jsonata": "100-position[0]",
+  "pos_jsonata": "100-position[<SHADE_ID - 1>]",
   "send_pos_jsonata": "( 100 - $number($) )",
   "verbose": true,
   "accessory": "BlindsHTTP"
