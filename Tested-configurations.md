@@ -282,7 +282,7 @@ Replace `<IP_ADDRESS>` and `<SHADE_ID>` in the following configuration with the 
   },
   "motion_time": 28000,
   "stop_url": {
-    "url": "http://<IP_ADDRESS>/shadeCommand?shadeId=1&command=my",
+    "url": "http://<IP_ADDRESS>/shadeCommand?shadeId=<SHADE_ID>&command=my",
     "method": "GET"
   },
   "pos_url": "http://<IP_ADDRESS>/shades",
