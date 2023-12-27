@@ -256,3 +256,38 @@ curl -v 'http://10.0.10.185:8838/neo/v1/transmit?command=041.240-03-up!k2&id=xxx
 - HTTP 400 = Command not found or not valid
 - HTTP 401 = Device_ID was not found or not valid
 - HTTP 404 = “/neo/v1/transmit” not found or not valid
+
+# Integration with ESPSomfy-RTS
+
+- [ESPSomfy-RTS GitHub Repository](https://github.com/rstrouse/ESPSomfy-RTS)
+
+The `homebridge-blinds` plugin can be integrated with ESPSomfy-RTS, an affordable hardware solution for WiFi control of Somfy blinds using the RTS protocol. The device accepts commands via HTTP POST/GET and MQTT.
+
+### Configuration Steps
+- Specify the **IP/DNS of the ESP**.
+- Define the **shade identifier** from ESPSomfyRTS (1 to 32).
+
+Replace `<IP_ADDRESS>` and `<SHADE_ID>` in the following configuration with the appropriate values.
+
+```json
+{
+  "name": "Shade1",
+  "up_url": {
+    "url": "http://<IP_ADDRESS>/shadeCommand?shadeId=<SHADE_ID>&target=%%POS%%",
+    "method": "GET"
+  },
+  "down_url": {
+    "url": "http://<IP_ADDRESS>/shadeCommand?shadeId=<SHADE_ID>&target=%%POS%%",
+    "method": "GET"
+  },
+  "motion_time": 28000,
+  "stop_url": {
+    "url": "http://<IP_ADDRESS>/shadeCommand?shadeId=1&command=my",
+    "method": "GET"
+  },
+  "pos_url": "http://<IP_ADDRESS>/shades",
+  "pos_jsonata": "100-position[0]",
+  "send_pos_jsonata": "( 100 - $number($) )",
+  "verbose": true,
+  "accessory": "BlindsHTTP"
+}
